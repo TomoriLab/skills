@@ -40,7 +40,7 @@ Read the response policy before research or analysis so its evidence requirement
 skill-lookup verify response-policy && skill-lookup response-policy
 ```
 
-For Korean prose, verify the installed skill by name. The progressive `ko-writing` alias requires the [updated CLI](https://github.com/TomoriLab/skill-lookup#korean-writing). With the published 0.2.3 CLI, read `skill-lookup ko-writing-core` directly.
+For Korean prose, verify the installed skill by name. The progressive `ko-writing` alias requires the [updated CLI](https://github.com/TomoriLab/skill-lookup/commit/f2d67bbe61c60d9629ea8002ef21b83d87ede49e). With the published 0.2.3 CLI, read `skill-lookup ko-writing-core` directly.
 
 ```sh
 skill-lookup verify ko-writing-core && skill-lookup ko-writing
