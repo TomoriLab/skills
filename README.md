@@ -1,0 +1,53 @@
+# TomoriLab Skills
+
+Shared instructions for coding agents. Each skill is a standalone Markdown file. The agent's global instructions determine when to read it.
+
+| Skill | When to read it |
+| --- | --- |
+| [safety](skills/safety/SKILL.md) | Before any task, including read-only work |
+| [change-workflow](skills/change-workflow/SKILL.md) | Before editing, investigating regressions, or drafting artifacts |
+| [agy-acp](skills/agy-acp/SKILL.md) | Before using Antigravity through ACP, including diagnostics |
+| [commit-policy](skills/commit-policy/SKILL.md) | Before drafting a commit message, committing, or amending |
+
+## Install and verify
+
+Use [skill-lookup](https://github.com/TomoriLab/skill-lookup) 0.2.3 or later. Review the source before installing these policies. The paths below are relative to the repository root. The CLI records the source, Git revision and content hashes in its local lockfile.
+
+```sh
+set -e
+repo=https://github.com/TomoriLab/skills.git
+skill-lookup search "$repo" --compact
+for name in safety change-workflow agy-acp commit-policy; do
+    skill-lookup install "$repo" --ref main --path "skills/$name" --pin
+done
+skill-lookup verify safety change-workflow agy-acp commit-policy
+skill-lookup audit --compact safety change-workflow agy-acp commit-policy
+```
+
+## Read by name
+
+Global instructions can call the installed skills from any working directory. Read the full safety policy first. If a required skill is missing or incomplete, pause the affected work until the verified policy is available.
+
+```sh
+skill-lookup safety
+```
+
+For a change that also needs a commit message, read both workflows together.
+
+```sh
+skill-lookup change-workflow commit-policy
+```
+
+Use `skill-lookup --compact --find "agy-acp"` to discover a skill and `skill-lookup --toc agy-acp` to inspect its headings. To follow the policy, read the full text with `skill-lookup agy-acp`.
+
+## Update a reviewed policy
+
+Pinned skills are skipped during ordinary updates. After reviewing the changes on `main`, update only the intended skill. The following example refreshes the pinned change workflow and checks the installed copy.
+
+```sh
+skill-lookup update --force change-workflow
+skill-lookup verify change-workflow
+skill-lookup audit --compact change-workflow
+```
+
+To inspect the recorded revision and pin status, run `skill-lookup list --json` locally. Keep the lockfile private because it also describes unrelated installations.
