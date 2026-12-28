@@ -13,7 +13,7 @@ Shared instructions for coding agents. Each skill is a standalone Markdown file.
 
 ## Install and verify
 
-Use [skill-lookup](https://github.com/TomoriLab/skill-lookup) 0.2.3 or later. Review the source before installing these policies. The paths below are relative to the repository root. The CLI records the source, Git revision and content hashes in its local lockfile.
+Use [skill-lookup](https://github.com/TomoriLab/skill-lookup) 0.3.0 or later for configurable aliases. Review the source before installing these policies. The paths below are relative to the repository root. The CLI records the source, Git revision and content hashes in its local lockfile.
 
 ```sh
 set -e
@@ -40,14 +40,6 @@ Read the response policy before research or analysis so its evidence requirement
 skill-lookup verify response-policy && skill-lookup response-policy
 ```
 
-For Korean prose, verify the installed skill by name. The progressive `ko-writing` alias requires the [updated CLI](https://github.com/TomoriLab/skill-lookup/commit/f2d67bbe61c60d9629ea8002ef21b83d87ede49e). With the published 0.2.3 CLI, read `skill-lookup ko-writing-core` directly.
-
-```sh
-skill-lookup verify ko-writing-core && skill-lookup ko-writing
-```
-
-Routine replies need only the core. Load the indicated references for citations, document drafting or style edits. The updated CLI also provides `skill-lookup ko-writing-full` for the original bundle when its dependencies are installed.
-
 For a change that also needs a commit message, read both workflows together.
 
 ```sh
@@ -55,6 +47,29 @@ skill-lookup change-workflow commit-policy
 ```
 
 Use `skill-lookup --compact --find "agy-acp"` to discover a skill and `skill-lookup --toc agy-acp` to inspect its headings. To follow the policy, read the full text with `skill-lookup agy-acp`.
+
+## Configure Korean writing aliases
+
+[skill-lookup 0.3.0](https://github.com/TomoriLab/skill-lookup#optional-aliases) reads user-defined aliases. Installing the skills alone does not register them. From the root of this checkout, copy [examples/aliases.json](examples/aliases.json) into the data directory if no configuration exists.
+
+```sh
+dir="${XDG_DATA_HOME:-$HOME/.local/share}/skill-lookup"
+mkdir -p "$dir"
+if [ ! -e "$dir/aliases.json" ] && [ ! -L "$dir/aliases.json" ]; then
+    cp examples/aliases.json "$dir/aliases.json"
+fi
+```
+
+If the file already exists, merge the two alias entries into its top-level object and keep unrelated entries. Review any name conflicts before replacing them.
+
+```sh
+skill-lookup verify ko-writing-core && skill-lookup ko-writing
+```
+
+- `ko-writing` prefers the installed `ko-writing-core` for routine replies. Follow its guidance to load additional material as needed. Without the core, the alias falls back to the full bundle.
+- `ko-writing-full` reads `effective-writing`, its base guide and `ai-slop-thresher`. Install these separately to use the full bundle. It also includes `humanize-korean` when present.
+
+Search and saved-result validation include the available fallback documents even when the core is preferred. To read the core without configuring aliases, run `skill-lookup ko-writing-core`.
 
 ## Update a reviewed policy
 

@@ -1,0 +1,23 @@
+{
+  "ko-writing": {
+    "prefer": "ko-writing-core/SKILL.md",
+    "paths": [
+      "effective-writing/SKILL.md",
+      "effective-writing/references/base-writing.md",
+      "ai-slop-thresher/SKILL.md"
+    ],
+    "optional": [
+      "humanize-korean/SKILL.md"
+    ]
+  },
+  "ko-writing-full": {
+    "paths": [
+      "effective-writing/SKILL.md",
+      "effective-writing/references/base-writing.md",
+      "ai-slop-thresher/SKILL.md"
+    ],
+    "optional": [
+      "humanize-korean/SKILL.md"
+    ]
+  }
+}
