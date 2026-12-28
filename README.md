@@ -6,6 +6,7 @@ Shared instructions for coding agents. Each skill is a standalone Markdown file.
 | --- | --- |
 | [safety](skills/safety/SKILL.md) | Before any task, including read-only work |
 | [response-policy](skills/response-policy/SKILL.md) | Before research, analysis, or drafting final replies and documents |
+| [ko-writing-core](skills/ko-writing-core/SKILL.md) | For Korean prose, with additional guides only when needed |
 | [change-workflow](skills/change-workflow/SKILL.md) | Before editing, investigating regressions, or drafting artifacts |
 | [agy-acp](skills/agy-acp/SKILL.md) | Before using Antigravity through ACP, including diagnostics |
 | [commit-policy](skills/commit-policy/SKILL.md) | Before drafting a commit message, committing, or amending |
@@ -18,11 +19,11 @@ Use [skill-lookup](https://github.com/TomoriLab/skill-lookup) 0.2.3 or later. Re
 set -e
 repo=https://github.com/TomoriLab/skills.git
 skill-lookup search "$repo" --compact
-for name in safety response-policy change-workflow agy-acp commit-policy; do
+for name in safety response-policy ko-writing-core change-workflow agy-acp commit-policy; do
     skill-lookup install "$repo" --ref main --path "skills/$name" --pin
 done
-skill-lookup verify safety response-policy change-workflow agy-acp commit-policy
-skill-lookup audit --compact safety response-policy change-workflow agy-acp commit-policy
+skill-lookup verify safety response-policy ko-writing-core change-workflow agy-acp commit-policy
+skill-lookup audit --compact safety response-policy ko-writing-core change-workflow agy-acp commit-policy
 ```
 
 ## Read by name
@@ -38,6 +39,14 @@ Read the response policy before research or analysis so its evidence requirement
 ```sh
 skill-lookup verify response-policy && skill-lookup response-policy
 ```
+
+For Korean prose, verify the installed skill by name. The progressive `ko-writing` alias requires the [updated CLI](https://github.com/TomoriLab/skill-lookup#korean-writing). With the published 0.2.3 CLI, read `skill-lookup ko-writing-core` directly.
+
+```sh
+skill-lookup verify ko-writing-core && skill-lookup ko-writing
+```
+
+Routine replies need only the core. Load the indicated references for citations, document drafting or style edits. The updated CLI also provides `skill-lookup ko-writing-full` for the original bundle when its dependencies are installed.
 
 For a change that also needs a commit message, read both workflows together.
 

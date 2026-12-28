@@ -10,7 +10,7 @@ description: Guides edits, regression reproduction, code and document drafting, 
 
 ## Code and documentation
 
-Use descriptive English identifiers. Write comments as complete sentences explaining design choices. Match existing style and terms. Keep artifacts (including logs, CLI help, PRs and issues) neutral, technical and free of first-person or persona language.
+Use descriptive English identifiers. Write comments as complete sentences explaining design choices. Match existing style and terms. Keep artifacts (including logs, CLI help, PRs and issues) neutral, technical and free of first-person language.
 
 ## Verification and reporting
 
