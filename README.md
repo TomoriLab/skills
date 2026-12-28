@@ -5,6 +5,7 @@ Shared instructions for coding agents. Each skill is a standalone Markdown file.
 | Skill | When to read it |
 | --- | --- |
 | [safety](skills/safety/SKILL.md) | Before any task, including read-only work |
+| [response-policy](skills/response-policy/SKILL.md) | Before research, analysis, or drafting final replies and documents |
 | [change-workflow](skills/change-workflow/SKILL.md) | Before editing, investigating regressions, or drafting artifacts |
 | [agy-acp](skills/agy-acp/SKILL.md) | Before using Antigravity through ACP, including diagnostics |
 | [commit-policy](skills/commit-policy/SKILL.md) | Before drafting a commit message, committing, or amending |
@@ -17,11 +18,11 @@ Use [skill-lookup](https://github.com/TomoriLab/skill-lookup) 0.2.3 or later. Re
 set -e
 repo=https://github.com/TomoriLab/skills.git
 skill-lookup search "$repo" --compact
-for name in safety change-workflow agy-acp commit-policy; do
+for name in safety response-policy change-workflow agy-acp commit-policy; do
     skill-lookup install "$repo" --ref main --path "skills/$name" --pin
 done
-skill-lookup verify safety change-workflow agy-acp commit-policy
-skill-lookup audit --compact safety change-workflow agy-acp commit-policy
+skill-lookup verify safety response-policy change-workflow agy-acp commit-policy
+skill-lookup audit --compact safety response-policy change-workflow agy-acp commit-policy
 ```
 
 ## Read by name
@@ -30,6 +31,12 @@ Global instructions can call the installed skills from any working directory. Re
 
 ```sh
 skill-lookup safety
+```
+
+Read the response policy before research or analysis so its evidence requirements guide source selection. Reuse it for the final reply or document while it remains current.
+
+```sh
+skill-lookup verify response-policy && skill-lookup response-policy
 ```
 
 For a change that also needs a commit message, read both workflows together.
